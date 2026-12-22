@@ -249,3 +249,23 @@ html:has(.viewer[open]) { overflow: hidden; }
 .ats-suggestions li::before { content: '•'; position: absolute; left: 2px; color: var(--blue); }
 .ats-disclaimer { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
 @media (max-width: 420px) { .ats-checker { padding: 12px; } .ats-checker-head h2 { font-size: 18px; } }
+
+
+/* Phase 2: local job description keyword matcher */
+.job-matcher { margin: 0 0 16px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.job-matcher-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.job-matcher-heading h2 { margin: 2px 0 3px; font: 700 20px var(--display); }
+.job-matcher-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+.job-description-label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.job-matcher textarea { display: block; width: 100%; min-height: 120px; padding: 10px 12px; resize: vertical; font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.job-matcher textarea:focus { outline: 3px solid #245b4633; border-color: var(--blue); }
+.job-matcher-hint, .job-match-count { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+.job-keyword-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.job-keyword-columns h3 { margin: 0 0 7px; font-size: 13px; }
+.job-keywords { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.job-keyword { padding: 4px 8px; border-radius: 999px; font-size: 12px; overflow-wrap: anywhere; }
+.job-keyword.found { color: #17633e; background: #e7f4eb; }
+.job-keyword.missing { color: #8a5a00; background: #fff3d9; }
+.job-keyword-empty { color: var(--muted); font-size: 12px; }
+.job-matcher-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+@media (max-width: 420px) { .job-matcher { padding: 12px; } .job-keyword-columns { grid-template-columns: 1fr; } .job-matcher-heading h2 { font-size: 18px; } }

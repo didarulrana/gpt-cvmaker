@@ -5,6 +5,7 @@ import RepeatList from './RepeatList.jsx';
 import { hasField } from '../core/fields.js';
 import { t } from '../core/i18n.js';
 import ATSChecker from './ATSChecker.jsx';
+import JobMatcher from './JobMatcher.jsx';
 
 const basicsFields = [
   ['name', 'Full name'],
@@ -63,6 +64,7 @@ export default function CVForm({ data, fields: allowed, onChange, language = 'en
   return (
     <form onSubmit={(e) => e.preventDefault()}>
       <ATSChecker data={data} language={language} />
+      <JobMatcher data={data} language={language} />
       <fieldset>
         <legend>{t('Basics', language)}</legend>
         {basicsFields.filter(([key]) => has('basics', key)).map(([key, label, type]) => (
