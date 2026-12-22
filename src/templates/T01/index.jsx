@@ -102,7 +102,7 @@ export default function T01({ data }) {
             <>
               <div>{r.name}</div>
               <div>{r.role}</div>
-              {text(r.contact).split(',').map((line, i) => <div key={i}>{line.trim()}</div>)}
+              {text(r.email) && <div>{r.email}</div>}{text(r.phone) && <div>{r.phone}</div>}
             </>
           )} />
         </div>
