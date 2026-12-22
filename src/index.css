@@ -298,3 +298,17 @@ main { padding-top: 64px; }
   .topbar nav { gap: 2px; }
   .topbar nav a { padding: 7px 9px; font-size: 14px; }
 }
+
+.topbar nav .nav-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .topbar nav .nav-item { padding: 7px 9px; font-size: 14px; }
+}

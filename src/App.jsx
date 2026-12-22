@@ -19,10 +19,10 @@ export default function App() {
         <Link to="/" className="brand">CV Maker</Link>
         <nav aria-label="Main navigation">
           <NavLink to="/" end>CV Tools</NavLink>
-          <a href="https://www.banglacv.net/en/templates" target="_blank" rel="noopener noreferrer">CV Templates</a>
-          <a href="https://www.banglacv.net/en/guides" target="_blank" rel="noopener noreferrer">Career Guide</a>
-          <a href="https://www.banglacv.net/en/about" target="_blank" rel="noopener noreferrer">About</a>
-          <a href="https://www.banglacv.net/en/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+          <span className="nav-item">CV Templates</span>
+          <span className="nav-item">Career Guide</span>
+          <span className="nav-item">About</span>
+          <span className="nav-item">Contact</span>
           <NavLink to="/my-cvs">My CVs</NavLink>
         </nav>
       </header>
