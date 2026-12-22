@@ -1,16 +1,23 @@
-/* Only the CV prints. Templates add their own page-break rules. */
+/* Print only the CV, with predictable A4 page geometry. */
 @page { size: A4; margin: 8mm; }
 
 @media print {
-  html, body { margin: 0; background: #fff; }
+  html, body, #root { width: 100%; min-height: 0; margin: 0; background: #fff !important; }
   body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .topbar, .footer, .toolbar, .tabs, .editor > form, .zoom-bar, .screen-only { display: none !important; }
+  .topbar, .footer, .toolbar, .tabs, .editor > form, .zoom-bar, .screen-only, .cv-progress { display: none !important; }
   main { min-height: 0; }
-  .page-in { animation: none; }
-  .wrap { max-width: none; margin: 0; padding: 0; }
+  .page-in { animation: none !important; }
+  .wrap, .wrap-wide { width: 100%; max-width: none; margin: 0; padding: 0; }
   .editor { display: block; }
-  .editor > .preview { display: block !important; position: static; max-height: none; overflow: visible; padding: 0; background: none; }
-  .preview-scale { zoom: 1 !important; width: auto; }
+  .editor > .preview { display: block !important; position: static; width: 100%; max-height: none; overflow: visible; padding: 0; background: none; border-radius: 0; }
+  .preview-scale { width: 100% !important; margin: 0 !important; zoom: 1 !important; }
   .print-only { display: block; }
-  .editor .preview-scale > * { box-shadow: none; }
+  .editor .preview-scale > *, .print-only > * { box-shadow: none !important; }
+  .t01, .t02, .t03 { margin: 0 auto !important; }
+  .t01 h1, .t01 h2, .t01 h3,
+  .t02 h1, .t02 h2, .t02 h3,
+  .t03 h1, .t03 h2, .t03 h3 { break-after: avoid; page-break-after: avoid; }
+  .t01 p, .t02 p, .t03 p { orphans: 3; widows: 3; }
+  .t01-item, .t02-item, .t03-item { page-break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
 }
