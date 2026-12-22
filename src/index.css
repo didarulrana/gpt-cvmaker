@@ -179,3 +179,14 @@ html:has(.viewer[open]) { overflow: hidden; }
   .grid { grid-template-columns: 1fr; }
   .tile-actions { grid-template-columns: 1fr 1.6fr; }
 }
+
+/* Editor completion and save feedback */
+.cv-progress { margin: 0 0 18px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.cv-progress-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: 14px; }
+.cv-progress-head span { color: var(--muted); }
+.cv-progress-track { height: 8px; overflow: hidden; background: #edf1ed; border-radius: 999px; }
+.cv-progress-track > span { display: block; height: 100%; background: var(--blue); border-radius: inherit; transition: width .25s ease; }
+.cv-progress-checks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+.cv-progress-checks .is-done { color: var(--blue); font-weight: 700; }
+@media (max-width: 800px) { .cv-progress { margin-top: 8px; } .cv-progress-checks { gap: 6px 12px; } }
+@media (prefers-reduced-motion: reduce) { .cv-progress-track > span { transition: none; } }
