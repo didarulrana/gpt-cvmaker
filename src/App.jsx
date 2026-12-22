@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import Gallery from './pages/Gallery.jsx';
 import Home from './pages/Home.jsx';
@@ -18,31 +18,53 @@ function EditorRoute() {
 export default function App() {
   const location = useSmoothLocation();
   const [toolsOpen, setToolsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const toolsActive = ['/', '/ats-checker', '/summary-checker'].includes(location.pathname);
+
+  useEffect(() => {
+    if (!toolsOpen) return undefined;
+    const handlePointer = (event) => {
+      if (!dropdownRef.current?.contains(event.target)) setToolsOpen(false);
+    };
+    const handleKey = (event) => {
+      if (event.key === 'Escape') setToolsOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [toolsOpen]);
 
   const closeTools = () => setToolsOpen(false);
 
   return (
     <>
       <header className="topbar">
-        <Link to="/" className="brand">CV Maker</Link>
-        <div className="nav-tools-dropdown">
-          <button type="button" className="nav-tools-trigger" aria-expanded={toolsOpen} aria-haspopup="true" onClick={() => setToolsOpen((open) => !open)}>
-            CV Tools <span aria-hidden="true">{toolsOpen ? '⌃' : '⌄'}</span>
-          </button>
-          {toolsOpen && (
-            <div className="nav-tools-menu">
-              <NavLink to="/" end onClick={closeTools}>CV Tools Home</NavLink>
-              <NavLink to="/ats-checker" onClick={closeTools}>ATS Checker</NavLink>
-              <NavLink to="/summary-checker" onClick={closeTools}>Summary Checker</NavLink>
-            </div>
-          )}
-        </div>
+        <Link to="/" className="brand" onClick={closeTools}>CV Maker</Link>
         <nav aria-label="Main navigation">
-          <NavLink to="/templates">CV Templates</NavLink>
+          <div className="nav-tools-dropdown" ref={dropdownRef}>
+            <button
+              type="button"
+              className={`nav-tools-trigger ${toolsActive ? 'is-active' : ''}`}
+              aria-expanded={toolsOpen}
+              aria-haspopup="true"
+              onClick={() => setToolsOpen((open) => !open)}
+            >
+              Career Tools <span className="nav-chevron" aria-hidden="true" />
+            </button>
+            <div className={`nav-tools-menu ${toolsOpen ? 'is-open' : ''}`} aria-hidden={!toolsOpen}>
+              <NavLink to="/" end onClick={closeTools} tabIndex={toolsOpen ? 0 : -1}>Career Tools Home</NavLink>
+              <NavLink to="/ats-checker" onClick={closeTools} tabIndex={toolsOpen ? 0 : -1}>ATS Checker</NavLink>
+              <NavLink to="/summary-checker" onClick={closeTools} tabIndex={toolsOpen ? 0 : -1}>Summary Checker</NavLink>
+            </div>
+          </div>
+          <NavLink to="/templates" onClick={closeTools}>CV Templates</NavLink>
           <span className="nav-item">Career Guide</span>
           <span className="nav-item">About</span>
-          <NavLink to="/contact">Contact</NavLink>
-          <NavLink to="/my-cvs">My CVs</NavLink>
+          <NavLink to="/contact" onClick={closeTools}>Contact</NavLink>
+          <NavLink to="/my-cvs" onClick={closeTools}>My CVs</NavLink>
         </nav>
       </header>
       <main>
