@@ -37,7 +37,7 @@ export default function App() {
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Gallery />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </div>
       </main>
