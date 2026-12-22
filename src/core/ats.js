@@ -47,5 +47,7 @@ export function calculateATSScore(data = {}) {
   add('Projects or certifications', hasProjects || hasCertifications ? 5 : 0, 5, hasProjects || hasCertifications, 'Add relevant projects, training or certifications if you have them.');
   add('Professional links', links.length ? 5 : 0, 5, links.length > 0, 'Add a LinkedIn, portfolio or relevant professional profile link.');
 
-  return { score, checks, completed: checks.filter((item) => item.done).length, total: checks.length };
+  const maxScore = checks.reduce((total, item) => total + item.max, 0);
+  const normalizedScore = maxScore ? Math.round((score / maxScore) * 100) : 0;
+  return { score: normalizedScore, checks, completed: checks.filter((item) => item.done).length, total: checks.length };
 }
