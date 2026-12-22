@@ -143,7 +143,7 @@ export default function T02({ data }) {
           <>
             <h3>{r.name}</h3>
             <div className="t02-muted">{r.role}</div>
-            {text(r.contact).split(',').map((line, i) => <div key={i}>{line.trim()}</div>)}
+            {text(r.email) && <div>{r.email}</div>}{text(r.phone) && <div>{r.phone}</div>}
           </>
         )} />
       </div>
