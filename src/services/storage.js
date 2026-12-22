@@ -5,7 +5,8 @@ const KEY = 'cv-maker:cvs';
 
 function read() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || [];
+    const stored = JSON.parse(localStorage.getItem(KEY));
+    return Array.isArray(stored) ? stored : [];
   } catch {
     return [];
   }
