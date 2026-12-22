@@ -1,7 +1,7 @@
 import DateField from './DateField.jsx';
 import Field, { LinesField } from './Field.jsx';
 
-export default function RepeatList({ title, fields, items, onChange }) {
+export default function RepeatList({ id, title, fields, items, onChange }) {
   const update = (index, key, value) =>
     onChange(items.map((item, i) => (i === index ? { ...item, [key]: value } : item)));
 
@@ -15,7 +15,7 @@ export default function RepeatList({ title, fields, items, onChange }) {
     onChange([...items, Object.fromEntries(fields.map((f) => [f.key, f.lines ? [] : '']))]);
 
   return (
-    <fieldset>
+    <fieldset id={id} className="cv-form-section">
       <legend>{title}</legend>
       {items.map((item, index) => (
         <div className="entry" key={index}>
