@@ -559,3 +559,20 @@ main { padding-top: 64px; }
 .nav-tools-menu {
   z-index: 1300;
 }
+
+
+/* Wider, side-by-side Cover Letter Generator workspace. */
+.cover-letter-page { max-width: 1480px; }
+.cover-letter-page .career-tool-hero { max-width: 900px; }
+.cover-letter-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.cover-letter-layout .career-source-card { min-width: 0; margin: 0; padding: 26px; }
+.cover-letter-details, .cover-letter-draft { align-content: start; }
+.cover-letter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.cover-letter-field-wide { grid-column: 1 / -1; }
+.cover-letter-fields textarea { width: 100%; min-height: 112px; padding: 10px 12px; color: var(--ink); background: #fbfcfb; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; resize: vertical; }
+.cover-letter-helper { margin: 4px 0 0 !important; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.cover-letter-draft-label { margin-bottom: -10px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.cover-letter-output { display: block; width: 100%; height: 570px; min-height: 420px; max-height: 72vh; overflow-y: auto; padding: 18px; resize: vertical; font: 15px/1.75 'Source Sans 3 Variable', system-ui, sans-serif; white-space: pre-wrap; }
+.cover-letter-draft .career-source-actions { margin-top: 2px; }
+@media(max-width:900px) { .cover-letter-layout { grid-template-columns: 1fr; } .cover-letter-output { height: 520px; max-height: 65vh; } }
+@media(max-width:560px) { .cover-letter-layout .career-source-card { padding: 18px; } .cover-letter-fields { grid-template-columns: 1fr; gap: 13px; } .cover-letter-field-wide { grid-column: auto; } .cover-letter-output { height: 460px; min-height: 360px; padding: 13px; } }
