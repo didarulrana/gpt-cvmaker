@@ -13,11 +13,11 @@ export default function DateField({ label, value = '', onChange, allowPresent, l
         <span>{t(label, language)}</span>
         <input type="date" value={picked ? value : ''} disabled={present} onChange={(e) => onChange(e.target.value)} />
       </label>
-      {value && !picked && !present && <small>Now shows “{value}”. Pick a date to replace it.</small>}
+      {value && !picked && !present && <small>{t('Now shows a saved date. Pick a date to replace it.', language)}</small>}
       {allowPresent && (
         <label className="check">
           <input type="checkbox" checked={present} onChange={(e) => onChange(e.target.checked ? 'Present' : '')} />
-          Current / Present
+          {t('Current / Present', language)}
         </label>
       )}
     </div>
