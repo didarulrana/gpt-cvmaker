@@ -539,3 +539,11 @@ main { padding-top: 64px; }
 @media(prefers-reduced-motion:reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
+
+/* Restored standalone Career Tools */
+.verb-grid{display:flex;flex-wrap:wrap;gap:9px}
+.verb-chip{display:grid;gap:2px;padding:9px 13px;text-align:left;background:#f7f9f7;border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .16s,background-color .16s}
+.verb-chip:hover{border-color:#9bb9a4;background:#edf4ef}
+.verb-chip small{color:var(--muted);font-size:11px}
+.cover-letter-output{min-height:390px;white-space:pre-wrap}
+.nav-tools-menu{max-height:min(75vh,520px);overflow-y:auto}
