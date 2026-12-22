@@ -1,5 +1,6 @@
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import Gallery from './pages/Gallery.jsx';
+import Home from './pages/Home.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
 import MyCVs from './pages/MyCVs.jsx';
@@ -19,7 +20,7 @@ export default function App() {
         <Link to="/" className="brand">CV Maker</Link>
         <nav aria-label="Main navigation">
           <NavLink to="/" end>CV Tools</NavLink>
-          <span className="nav-item">CV Templates</span>
+          <NavLink to="/templates">CV Templates</NavLink>
           <span className="nav-item">Career Guide</span>
           <span className="nav-item">About</span>
           <span className="nav-item">Contact</span>
@@ -30,7 +31,8 @@ export default function App() {
         {/* The key replays the fade-in on browsers without View Transitions. */}
         <div className="page-in" key={location.pathname.split('/')[1]}>
           <Routes location={location}>
-            <Route path="/" element={<Gallery />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/templates" element={<Gallery />} />
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
             <Route path="*" element={<Gallery />} />
