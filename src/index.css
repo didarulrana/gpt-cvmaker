@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
 :root {
   --ink: #172923; --muted: #63736b; --blue: #245b46; --blue-dark: #173e30;
   --desk: #f1f4f0; --line: #dce5dd; --marker: #dcebe1; --danger: #b42318;
@@ -215,3 +216,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .cv-type-filters { gap: 6px; }
   .cv-type-filters button { flex: 1 1 auto; font-size: 14px; }
 }
+
+.language-control { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:13px; font-weight:650; }
+.language-control select { padding:7px 9px; font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; }
+.locale-bn .field, .locale-bn fieldset, .locale-bn .layout-controls, .locale-bn .cv-progress { font-family:'Noto Sans Bengali','Nirmala UI',sans-serif; }
+.locale-bn .preview-scale .t01, .locale-bn .preview-scale .t02, .locale-bn .preview-scale .t03, .locale-bn .preview-scale .t04, .locale-bn .preview-scale .t05, .locale-bn .preview-scale .t06 { font-family:'Noto Sans Bengali','Nirmala UI',sans-serif !important; }
+@media(max-width:800px){.language-control{flex:1 1 100%;}}

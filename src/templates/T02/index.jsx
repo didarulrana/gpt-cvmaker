@@ -1,4 +1,5 @@
 import './style.css';
+import { t } from '../../core/i18n.js';
 
 export const meta = { id: 'T02', name: 'Green Profile', tier: 'free', category: 'ats', description: 'A modern profile-led layout with a clear skills and experience hierarchy.',
   // Only what the original design has.
@@ -76,7 +77,7 @@ function skill(value) {
   );
 }
 
-export default function T02({ data }) {
+export default function T02({ data, language = 'en' }) {
   const { basics } = data;
   const links = basics.links.filter(text);
   const social = links.filter(socialIcon);
@@ -89,20 +90,20 @@ export default function T02({ data }) {
         <h1>{basics.name}</h1>
         {text(basics.title) && <p className="t02-title">{basics.title}</p>}
         <div className="t02-contacts">
-          <Contact icon="phone" label="Phone Number:" value={basics.phone} />
-          <Contact icon="mail" label="E-mail Address:" value={basics.email} />
-          <Contact icon="link" label="Website:" value={websites.map(short).join(', ')} />
-          <Contact icon="pin" label="Location:" value={basics.address} />
+          <Contact icon="phone" label={t("Phone Number:", language)} value={basics.phone} />
+          <Contact icon="mail" label={t("E-mail Address:", language)} value={basics.email} />
+          <Contact icon="link" label={t("Website:", language)} value={websites.map(short).join(', ')} />
+          <Contact icon="pin" label={t("Location:", language)} value={basics.address} />
         </div>
-        <Section title="Professional Skills" className="t02-skills" items={data.skills} render={skill} />
-        <Section title="Education" items={data.education} render={(e) => (
+        <Section title={t('Professional Skills', language)} className="t02-skills" items={data.skills} render={skill} />
+        <Section title={t('Education', language)} items={data.education} render={(e) => (
           <>
             <h3>{e.degree}</h3>
             <div className="t02-muted">{join([e.school, e.location], ', ')}</div>
             <div className="t02-muted">{join([join([e.start, e.end], ' - '), e.result], ' | ')}</div>
           </>
         )} />
-        <Section title="Languages" items={data.languages} render={(l) => (
+        <Section title={t('Languages', language)} items={data.languages} render={(l) => (
           <>{l.name}{text(l.level) && ` (${text(l.level)})`}</>
         )} />
       </aside>
@@ -115,8 +116,8 @@ export default function T02({ data }) {
             ))}
           </div>
         )}
-        <Section title="About Me" items={[basics.summary]} render={(s) => <p className="t02-about">{s}</p>} />
-        <Section title="Professional Experience" items={data.experience} render={(e) => (
+        <Section title={t('About Me', language)} items={[basics.summary]} render={(s) => <p className="t02-about">{s}</p>} />
+        <Section title={t('Professional Experience', language)} items={data.experience} render={(e) => (
           <>
             <div className="t02-head">
               <h3>{join([e.role, e.company], ', ')}</h3>
@@ -126,20 +127,20 @@ export default function T02({ data }) {
             <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
           </>
         )} />
-        <Section title="Projects" items={data.projects} render={(p) => (
+        <Section title={t('Projects', language)} items={data.projects} render={(p) => (
           <>
             <h3>{p.name}</h3>
             <p>{p.desc}</p>
             <div className="t02-muted">{p.link}</div>
           </>
         )} />
-        <Section title="Certifications" items={data.certifications} render={(c) => (
+        <Section title={t('Certifications', language)} items={data.certifications} render={(c) => (
           <>
             <h3>{c.name}</h3>
             <div className="t02-muted">{join([c.issuer, c.year], ', ')}</div>
           </>
         )} />
-        <Section title="References" className="t02-refs" items={data.references} render={(r) => (
+        <Section title={t('References', language)} className="t02-refs" items={data.references} render={(r) => (
           <>
             <h3>{r.name}</h3>
             <div className="t02-muted">{r.role}</div>

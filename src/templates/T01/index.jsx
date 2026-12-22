@@ -1,6 +1,7 @@
 import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
+import { t } from '../../core/i18n.js';
 
 export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free', category: 'ats', description: 'A structured two-column layout for professional job applications.',
   // Only what the original design has.
@@ -57,7 +58,7 @@ function skill(value) {
   return match ? <><strong>{match[1]}</strong>{match[2]}</> : value;
 }
 
-export default function T01({ data }) {
+export default function T01({ data, language = 'en' }) {
   const { basics } = data;
   return (
     <article className="t01">
@@ -77,8 +78,8 @@ export default function T01({ data }) {
 
       <div className="t01-columns">
         <div>
-          <Section title="SUMMARY" items={[basics.summary]} render={(s) => <p className="t01-summary">{s}</p>} />
-          <Section title="EDUCATION" className="t01-ruled" items={data.education} render={(e) => (
+          <Section title={t('SUMMARY', language)} items={[basics.summary]} render={(s) => <p className="t01-summary">{s}</p>} />
+          <Section title={t('EDUCATION', language)} className="t01-ruled" items={data.education} render={(e) => (
             <>
               <h3>{e.degree}</h3>
               <div className="t01-org">{e.school}</div>
@@ -89,16 +90,16 @@ export default function T01({ data }) {
               </div>
             </>
           )} />
-          <Section title="Certifications & Training" className="t01-ruled" items={data.certifications} render={(c) => (
+          <Section title={t('Certifications & Training', language)} className="t01-ruled" items={data.certifications} render={(c) => (
             <>
               <h3>{c.name}</h3>
               <div className="t01-row t01-blue"><span>{c.issuer}</span><span>{c.year}</span></div>
             </>
           )} />
-          <Section title="LANGUAGES" as="ul" className="t01-keep" items={data.languages} render={(l) => (
+          <Section title={t('LANGUAGES', language)} as="ul" className="t01-keep" items={data.languages} render={(l) => (
             <>{l.name}{text(l.level) && ` (${text(l.level)})`}</>
           )} />
-          <Section title="REFERENCE" as="ol" className="t01-ruled" items={data.references} render={(r) => (
+          <Section title={t('REFERENCE', language)} as="ol" className="t01-ruled" items={data.references} render={(r) => (
             <>
               <div>{r.name}</div>
               <div>{r.role}</div>
@@ -108,7 +109,7 @@ export default function T01({ data }) {
         </div>
 
         <div>
-          <Section title="EXPERIENCE" className="t01-ruled" items={data.experience} render={(e) => (
+          <Section title={t('EXPERIENCE', language)} className="t01-ruled" items={data.experience} render={(e) => (
             <>
               <div className="t01-head">
                 <h3 className="t01-role">{e.role}</h3>
@@ -122,8 +123,8 @@ export default function T01({ data }) {
               <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
             </>
           )} />
-          <Section title="TECHNICAL SKILLS" as="ul" className="t01-keep" items={data.skills} render={skill} />
-          <Section title="PROJECTS" className="t01-ruled" items={data.projects} render={(p) => (
+          <Section title={t('TECHNICAL SKILLS', language)} as="ul" className="t01-keep" items={data.skills} render={skill} />
+          <Section title={t('PROJECTS', language)} className="t01-ruled" items={data.projects} render={(p) => (
             <>
               <h3>{p.name}</h3>
               <div>{p.desc}</div>

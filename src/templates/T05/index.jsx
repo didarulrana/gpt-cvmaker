@@ -1,4 +1,5 @@
 import './style.css';
+import { t } from '../../core/i18n.js';
 
 export const meta = {
   id: 'T05',
@@ -28,7 +29,7 @@ function Section({ title, items, render, className = '' }) {
   return <section className={`t05-section ${className}`}><h2>{title}</h2>{shown.map((item, index) => <div className="t05-item" key={index}>{render(item)}</div>)}</section>;
 }
 
-export default function T05({ data }) {
+export default function T05({ data, language = 'en' }) {
   const { basics } = data;
   return <article className="t05">
     <header className="t05-header">
@@ -37,21 +38,21 @@ export default function T05({ data }) {
         <p>{join([basics.phone, basics.email, basics.address])}</p>
       </div>
     </header>
-    <Section title="Career Objective / Summary" items={[basics.summary]} render={(item) => <p>{item}</p>} />
-    <Section title="Employment History" items={data.experience} render={(item) => <>
+    <Section title={t('Career Objective / Summary', language)} items={[basics.summary]} render={(item) => <p>{item}</p>} />
+    <Section title={t('Employment History', language)} items={data.experience} render={(item) => <>
       <div className="t05-row"><strong>{item.role}</strong><span>{join([item.start, item.end])}</span></div>
       <strong>{item.company}</strong>{text(item.location) && <span> · {item.location}</span>}
       {text(item.desc) && <p>{item.desc}</p>}<ul>{(item.bullets || []).filter(text).map((line, i) => <li key={i}>{line}</li>)}</ul>
     </>} />
-    <Section title="Academic Qualification" items={data.education} render={(item) => <>
+    <Section title={t('Academic Qualification', language)} items={data.education} render={(item) => <>
       <div className="t05-row"><strong>{item.degree}</strong><span>{join([item.start, item.end])}</span></div>
       <div>{join([item.school, item.location, item.result])}</div>
     </>} />
-    <Section title="Skills" items={data.skills} render={(item) => <span>{item}</span>} />
-    <Section title="Personal Information" items={data.personal} render={(item) => <div className="t05-row"><strong>{item.label}</strong><span>{item.value}</span></div>} />
-    <Section title="Languages" items={data.languages} render={(item) => join([item.name, item.level])} />
-    <Section title="Training & Certifications" items={data.certifications} render={(item) => <div className="t05-row"><strong>{item.name}</strong><span>{join([item.issuer, item.year])}</span></div>} />
-    <Section title="References" items={data.references} render={(item) => <><strong>{item.name}</strong><div>{item.role}</div><div>{join([item.email, item.phone])}</div></>} />
-    <Section title="Declaration" items={[basics.declaration]} render={(item) => <><p>{item}</p><div className="t05-sign"><span>Date: __________________</span><span>Signature: __________________</span></div></>} />
+    <Section title={t('Skills', language)} items={data.skills} render={(item) => <span>{item}</span>} />
+    <Section title={t('Personal Information', language)} items={data.personal} render={(item) => <div className="t05-row"><strong>{t(item.label, language)}</strong><span>{item.value}</span></div>} />
+    <Section title={t('Languages', language)} items={data.languages} render={(item) => join([item.name, item.level])} />
+    <Section title={t('Training & Certifications', language)} items={data.certifications} render={(item) => <div className="t05-row"><strong>{item.name}</strong><span>{join([item.issuer, item.year])}</span></div>} />
+    <Section title={t('References', language)} items={data.references} render={(item) => <><strong>{item.name}</strong><div>{item.role}</div><div>{join([item.email, item.phone])}</div></>} />
+    <Section title={t('Declaration', language)} items={[basics.declaration]} render={(item) => <><p>{item}</p><div className="t05-sign"><span>{t('Date:', language)} __________________</span><span>{t('Signature:', language)} __________________</span></div></>} />
   </article>;
 }

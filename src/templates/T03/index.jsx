@@ -2,6 +2,7 @@ import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/400-italic.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
+import { t } from '../../core/i18n.js';
 
 export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free', category: 'bangladesh', description: 'A formal corporate CV with personal details and declaration sections.',
   // Only what the original design has.
@@ -36,13 +37,13 @@ function Section({ title, items = [], className = '', as: List = 'div', render }
   );
 }
 
-export default function T03({ data }) {
+export default function T03({ data, language = 'en' }) {
   const { basics } = data;
   const contact = [
-    ['Phone:', basics.phone],
-    ['Email:', basics.email],
-    ['Address:', basics.address],
-    ['Links:', join(basics.links, ', ')],
+    [t('Phone:', language), basics.phone],
+    [t('Email:', language), basics.email],
+    [t('Address:', language), basics.address],
+    [t('Links:', language), join(basics.links, ', ')],
   ].filter(([, value]) => text(value));
 
   return (
@@ -60,8 +61,8 @@ export default function T03({ data }) {
         {basics.photo && <img className="t03-photo" src={basics.photo} alt="" />}
       </header>
 
-      <Section title="Professional Summary" items={[basics.summary || '']} render={(s) => <p>{s}</p>} />
-      <Section title="Work Experience" items={data.experience} render={(e) => (
+      <Section title={t('Professional Summary', language)} items={[basics.summary || '']} render={(s) => <p>{s}</p>} />
+      <Section title={t('Work Experience', language)} items={data.experience} render={(e) => (
         <>
           <div className="t03-head">
             <h3>{e.role}</h3>
@@ -75,8 +76,8 @@ export default function T03({ data }) {
           <ul>{(e.bullets || []).filter(text).map((b, i) => <li key={i}>{b}</li>)}</ul>
         </>
       )} />
-      <Section title="Technical Skills & Abilities" as="ul" items={data.skills} render={(s) => s} />
-      <Section title="Education" items={data.education} render={(e) => (
+      <Section title={t('Technical Skills & Abilities', language)} as="ul" items={data.skills} render={(s) => s} />
+      <Section title={t('Education', language)} items={data.education} render={(e) => (
         <>
           <strong>{e.degree}</strong>
           <div className="t03-row t03-muted">
@@ -86,36 +87,36 @@ export default function T03({ data }) {
           <div className="t03-muted">{e.result}</div>
         </>
       )} />
-      <Section title="Certifications" items={data.certifications} render={(c) => (
+      <Section title={t('Certifications', language)} items={data.certifications} render={(c) => (
         <div className="t03-row">
           <span><strong>{c.name}</strong>{text(c.issuer) && `, ${text(c.issuer)}`}</span>
           <span className="t03-date">{c.year}</span>
         </div>
       )} />
-      <Section title="Projects" items={data.projects} render={(p) => (
+      <Section title={t('Projects', language)} items={data.projects} render={(p) => (
         <>
           <strong>{p.name}</strong>
           <div>{p.desc}</div>
           <div className="t03-muted">{p.link}</div>
         </>
       )} />
-      <Section title="Personal Information" className="t03-personal" items={data.personal} render={(p) => (
-        <><strong>{p.label}</strong><span>:</span><span>{p.value}</span></>
+      <Section title={t('Personal Information', language)} className="t03-personal" items={data.personal} render={(p) => (
+        <><strong>{t(p.label, language)}</strong><span>:</span><span>{p.value}</span></>
       )} />
-      <Section title="Languages" as="ul" items={data.languages} render={(l) => (
+      <Section title={t('Languages', language)} as="ul" items={data.languages} render={(l) => (
         <><strong>{l.name}{text(l.level) && ':'}</strong> {l.level}</>
       )} />
-      <Section title="References" className="t03-refs" items={data.references} render={(r) => (
+      <Section title={t('References', language)} className="t03-refs" items={data.references} render={(r) => (
         <>
           <strong className="t03-navy">{r.name}</strong>
           <div>{r.role}</div>
           {text(r.email) && <div>{r.email}</div>}{text(r.phone) && <div>{r.phone}</div>}
         </>
       )} />
-      <Section title="Declaration" className="t03-declaration" items={[basics.declaration || '']} render={(d) => (
+      <Section title={t('Declaration', language)} className="t03-declaration" items={[basics.declaration || '']} render={(d) => (
         <>
           <p>{d}</p>
-          <div className="t03-row t03-sign"><strong>Date:</strong><strong>Signature:</strong></div>
+          <div className="t03-row t03-sign"><strong>{t('Date:', language)}</strong><strong>{t('Signature:', language)}</strong></div>
         </>
       )} />
     </article>
