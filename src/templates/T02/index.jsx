@@ -1,6 +1,6 @@
 import './style.css';
 
-export const meta = { id: 'T02', name: 'Green Profile', tier: 'free',
+export const meta = { id: 'T02', name: 'Green Profile', tier: 'free', category: 'ats', description: 'A modern profile-led layout with a clear skills and experience hierarchy.',
   // Only what the original design has.
   fields: {
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary'],

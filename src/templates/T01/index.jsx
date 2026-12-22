@@ -2,7 +2,7 @@ import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
 
-export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free',
+export const meta = { id: 'T01', name: 'Classic Two Column', tier: 'free', category: 'ats', description: 'A structured two-column layout for professional job applications.',
   // Only what the original design has.
   fields: {
     basics: ['name', 'email', 'phone', 'address', 'links', 'photo', 'summary'],

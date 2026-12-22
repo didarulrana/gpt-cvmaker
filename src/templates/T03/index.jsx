@@ -3,7 +3,7 @@ import '@fontsource/carlito/400-italic.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
 
-export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
+export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free', category: 'bangladesh', description: 'A formal corporate CV with personal details and declaration sections.',
   // Only what the original design has.
   fields: {
     basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary', 'declaration'],

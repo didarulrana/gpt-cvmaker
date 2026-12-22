@@ -1,0 +1,13 @@
+.t04 { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 9mm; background: #fff; color: #202a35; font: 10.5pt/1.3 Arial, sans-serif; overflow-wrap: anywhere; }
+.t04 h1, .t04 h2, .t04 p { margin: 0; }
+.t04 h1 { font-size: 23pt; line-height: 1.12; color: #172f4a; }
+.t04 header { padding-bottom: 5mm; border-bottom: 2px solid #263f5a; }
+.t04-title { margin-top: 2mm !important; font-size: 12pt; font-weight: 700; color: #3e607d; }
+.t04-contact { margin-top: 3mm !important; font-size: 9pt; color: #536273; }
+.t04-section { margin-top: 5mm; }
+.t04-section h2 { margin-bottom: 2mm; padding-bottom: 1mm; color: #1c3b59; font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #aebbc8; }
+.t04-section ul { margin: 1mm 0 0; padding-left: 5mm; }
+.t04-item + .t04-item { margin-top: 3mm; }
+.t04-row { display: flex; justify-content: space-between; gap: 5mm; }
+.t04-row span, .t04-muted { color: #5d6875; font-size: 9.5pt; }
+@media print { .t04 { width: auto; min-height: 0; margin: 0; } .t04-item { break-inside: avoid; } }

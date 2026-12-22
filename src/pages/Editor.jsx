@@ -8,6 +8,8 @@ import { exportPDF } from '../services/export.js';
 import { getCV, saveCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
 
+const DEFAULT_LAYOUT = { fontSize: 10.5, lineHeight: 1.3, margin: 9 };
+
 export default function Editor() {
   const { templateId, cvId } = useParams();
   const { state } = useLocation();
@@ -17,6 +19,7 @@ export default function Editor() {
   const [status, setStatus] = useState(state?.saved ? 'Saved' : '');
   const [dirty, setDirty] = useState(false);
   const [tab, setTab] = useState('form');
+  const [layout, setLayout] = useState(DEFAULT_LAYOUT);
   const checks = [
     ['Name', Boolean(cv?.data.basics.name?.trim())],
     ['Contact', Boolean(cv?.data.basics.email?.trim() || cv?.data.basics.phone?.trim())],
@@ -30,9 +33,12 @@ export default function Editor() {
 
   useEffect(() => {
     if (!cvId) return;
-    getCV(cvId).then((found) =>
-      found ? setCV({ ...found, data: normalizeData(found.data) }) : setStatus('CV not found'),
-    );
+    getCV(cvId).then((found) => {
+      if (found) {
+        setCV({ ...found, data: normalizeData(found.data) });
+        setLayout({ ...DEFAULT_LAYOUT, ...(found.layoutSettings || {}) });
+      } else setStatus('CV not found');
+    });
   }, [cvId]);
 
   useEffect(() => {
@@ -51,7 +57,7 @@ export default function Editor() {
     };
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
-  }, [cv, templateId, cvId]);
+  }, [cv, templateId, cvId, layout]);
 
   if (!template) return <p className="wrap">Template not found.</p>;
   if (!cv) return <p className="wrap">{status || 'Loading...'}</p>;
@@ -62,9 +68,17 @@ export default function Editor() {
     setStatus('Unsaved changes');
   }
 
+  function changeLayout(key, value) {
+    const next = { ...layout, [key]: Number(value) };
+    setLayout(next);
+    setCV((current) => ({ ...current, layoutSettings: next }));
+    setDirty(true);
+    setStatus('Layout changed — save to keep it');
+  }
+
   async function save() {
     try {
-      const saved = await saveCV({ ...cv, templateId });
+      const saved = await saveCV({ ...cv, templateId, layoutSettings: layout });
       setCV(saved);
       setDirty(false);
       setStatus('Saved');
@@ -79,7 +93,7 @@ export default function Editor() {
       <div className="actions toolbar">
         <strong className="toolbar-name">{template.name}</strong>
         <span role="status">{status}</span>
-        <button type="button" className="btn" onClick={() => downloadCV(cv)}>Export JSON</button>
+        <button type="button" className="btn" onClick={() => downloadCV({ ...cv, layoutSettings: layout })}>Export JSON</button>
         <button type="button" className="btn" onClick={save}>Save CV</button>
         <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
       </div>
@@ -88,16 +102,30 @@ export default function Editor() {
         <div className="cv-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="CV completeness"><span style={{ width: `${progress}%` }} /></div>
         <div className="cv-progress-checks">{checks.map(([label, done]) => <span key={label} className={done ? 'is-done' : ''}>{done ? '✓' : '○'} {label}</span>)}</div>
       </section>
+      <section className="layout-controls" aria-label="Page layout settings">
+        <strong>Page layout</strong>
+        <label>Font size
+          <select value={layout.fontSize} onChange={(event) => changeLayout('fontSize', event.target.value)}>
+            {[9, 9.5, 10, 10.5, 11, 11.5, 12].map((value) => <option key={value} value={value}>{value} pt</option>)}
+          </select>
+        </label>
+        <label>Line spacing
+          <select value={layout.lineHeight} onChange={(event) => changeLayout('lineHeight', event.target.value)}>
+            {[1.15, 1.25, 1.3, 1.4, 1.5].map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+        </label>
+        <label>Page margin
+          <select value={layout.margin} onChange={(event) => changeLayout('margin', event.target.value)}>
+            {[5, 7, 9, 12, 15].map((value) => <option key={value} value={value}>{value} mm</option>)}
+          </select>
+        </label>
+      </section>
       <div className="tabs">
-        {['form', 'preview'].map((name) => (
-          <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>
-            {name === 'form' ? 'Form' : 'Preview'}
-          </button>
-        ))}
+        {['form', 'preview'].map((name) => <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>{name === 'form' ? 'Form' : 'Preview'}</button>)}
       </div>
       <div className={`editor show-${tab}`}>
         <CVForm data={cv.data} fields={template.fields} onChange={change} />
-        <Preview template={template} data={cv.data} editing />
+        <Preview template={template} data={cv.data} editing settings={layout} />
       </div>
     </div>
   );

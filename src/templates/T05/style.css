@@ -1,0 +1,15 @@
+.t05 { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 9mm; background: #fff; color: #202020; font: 10.5pt/1.3 Arial, sans-serif; overflow-wrap: anywhere; }
+.t05 h1, .t05 h2, .t05 h3, .t05 p { margin: 0; }
+.t05-header { display: flex; align-items: center; gap: 7mm; padding-bottom: 4mm; border-bottom: 2px solid #333; }
+.t05-header img { width: 27mm; height: 32mm; object-fit: cover; border: 1px solid #aaa; }
+.t05 h1 { font-size: 21pt; text-transform: uppercase; }
+.t05-header h3 { margin-top: 1mm; font-size: 12pt; }
+.t05-header p { margin-top: 2mm; color: #4b5563; font-size: 9pt; }
+.t05-section { margin-top: 4mm; }
+.t05-section h2 { margin-bottom: 2mm; padding-bottom: 1mm; font-size: 11pt; text-transform: uppercase; border-bottom: 1px solid #555; }
+.t05-item + .t05-item { margin-top: 2.5mm; }
+.t05-item ul { margin: 1mm 0 0; padding-left: 5mm; }
+.t05-row { display: flex; justify-content: space-between; gap: 5mm; }
+.t05-row span { text-align: right; }
+.t05-sign { display: flex; justify-content: space-between; margin-top: 12mm; }
+@media print { .t05 { width: auto; min-height: 0; margin: 0; } .t05-item { break-inside: avoid; } }
