@@ -547,3 +547,15 @@ main { padding-top: 64px; }
 .verb-chip small{color:var(--muted);font-size:11px}
 .cover-letter-output{min-height:390px;white-space:pre-wrap}
 .nav-tools-menu{max-height:min(75vh,520px);overflow-y:auto}
+
+/* Let the Career Tools dropdown extend below the navigation bar. */
+.topbar nav {
+  overflow: visible !important;
+}
+.nav-tools-dropdown {
+  position: relative;
+  z-index: 1200;
+}
+.nav-tools-menu {
+  z-index: 1300;
+}
