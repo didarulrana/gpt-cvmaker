@@ -1,4 +1,6 @@
-import { useState } from 'react';\n\nconst MAX_EDGE = 420;
+import { useState } from 'react';
+
+const MAX_EDGE = 420;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const MAX_PIXELS = 40_000_000;
 
