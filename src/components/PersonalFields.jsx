@@ -2,7 +2,7 @@ import DateField from './DateField.jsx';
 import Field from './Field.jsx';
 import { PERSONAL_FIELDS } from '../core/personal.js';
 
-export default function PersonalFields({ items, onChange }) {
+export default function PersonalFields({ id, items, onChange }) {
   const custom = items.filter((item) => !PERSONAL_FIELDS.includes(item.label));
   const valueOf = (label) => items.find((item) => item.label === label)?.value || '';
 
@@ -18,7 +18,7 @@ export default function PersonalFields({ items, onChange }) {
     commit(values, custom.map((item, i) => (i === index ? { ...item, [key]: value } : item)));
 
   return (
-    <fieldset>
+    <fieldset id={id} className="cv-form-section">
       <legend>Personal information</legend>
       {PERSONAL_FIELDS.map((label) => {
         const Input = label === 'Date of Birth' ? DateField : Field;
