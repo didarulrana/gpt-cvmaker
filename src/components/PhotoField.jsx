@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { t } from '../core/i18n.js';
 
 const MAX_EDGE = 420;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const MAX_PIXELS = 40_000_000;
 
-export default function PhotoField({ value, onChange }) {
+export default function PhotoField({ value, onChange, language = 'en' }) {
   const [error, setError] = useState('');
 
   async function pick(event) {
@@ -54,14 +55,14 @@ export default function PhotoField({ value, onChange }) {
 
   return (
     <div className="field photo-field">
-      <span>Photo (optional)</span>
+      <span>{t('Photo (optional)', language)}</span>
       <input type="file" accept="image/*" onChange={pick} aria-describedby="photo-help photo-error" />
       <small id="photo-help">JPG, PNG or other image formats · up to 10 MB. Your photo is resized before saving.</small>
       {error && <small id="photo-error" className="photo-error" role="alert">{error}</small>}
       {value && (
         <div className="actions photo-preview">
           <img src={value} alt="CV profile preview" width="64" height="64" />
-          <button type="button" onClick={() => { onChange(''); setError(''); }}>Remove photo</button>
+          <button type="button" onClick={() => { onChange(''); setError(''); }}>{t('Remove', language)}</button>
         </div>
       )}
     </div>

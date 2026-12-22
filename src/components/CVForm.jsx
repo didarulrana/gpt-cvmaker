@@ -3,6 +3,7 @@ import PersonalFields from './PersonalFields.jsx';
 import PhotoField from './PhotoField.jsx';
 import RepeatList from './RepeatList.jsx';
 import { hasField } from '../core/fields.js';
+import { t } from '../core/i18n.js';
 
 const basicsFields = [
   ['name', 'Full name'],
@@ -52,7 +53,7 @@ const sections = [
   ]],
 ];
 
-export default function CVForm({ data, fields: allowed, onChange }) {
+export default function CVForm({ data, fields: allowed, onChange, language = 'en' }) {
   const has = (section, key) => hasField(allowed, section, key);
   const hasSection = (section) => !allowed || Boolean(allowed[section]);
   const setBasics = (key, value) => onChange({ ...data, basics: { ...data.basics, [key]: value } });
@@ -61,22 +62,22 @@ export default function CVForm({ data, fields: allowed, onChange }) {
   return (
     <form onSubmit={(e) => e.preventDefault()}>
       <fieldset>
-        <legend>Basics</legend>
+        <legend>{t('Basics', language)}</legend>
         {basicsFields.filter(([key]) => has('basics', key)).map(([key, label, type]) => (
-          <Field key={key} label={label} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
+          <Field key={key} label={label} language={language} type={type} value={data.basics[key]} onChange={(v) => setBasics(key, v)} />
         ))}
         {has('basics', 'links') && (
-          <LinesField label="Links" value={data.basics.links} onChange={(v) => setBasics('links', v)} />
+          <LinesField label="Links" language={language} value={data.basics.links} onChange={(v) => setBasics('links', v)} />
         )}
-        {has('basics', 'photo') && <PhotoField value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />}
+        {has('basics', 'photo') && <PhotoField language={language} value={data.basics.photo} onChange={(v) => setBasics('photo', v)} />}
         {has('basics', 'summary') && (
-          <Field label="Summary" multiline value={data.basics.summary} onChange={(v) => setBasics('summary', v)} />
+          <Field label="Summary" language={language} multiline value={data.basics.summary} onChange={(v) => setBasics('summary', v)} />
         )}
       </fieldset>
       {hasSection('skills') && (
         <fieldset>
-          <legend>Skills</legend>
-          <LinesField label="Skills" value={data.skills} onChange={(v) => set('skills', v)} />
+          <legend>{t('Skills', language)}</legend>
+          <LinesField label="Skills" language={language} value={data.skills} onChange={(v) => set('skills', v)} />
         </fieldset>
       )}
       {sections.filter(([key]) => hasSection(key)).map(([key, title, list]) => (
@@ -85,14 +86,15 @@ export default function CVForm({ data, fields: allowed, onChange }) {
           title={title}
           fields={list.filter((f) => has(key, f.key))}
           items={data[key]}
+          language={language}
           onChange={(v) => set(key, v)}
         />
       ))}
-      {hasSection('personal') && <PersonalFields items={data.personal} onChange={(v) => set('personal', v)} />}
+      {hasSection('personal') && <PersonalFields language={language} items={data.personal} onChange={(v) => set('personal', v)} />}
       {has('basics', 'declaration') && (
         <fieldset>
-          <legend>Declaration</legend>
-          <Field label="Declaration text" multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
+          <legend>{t('Declaration', language)}</legend>
+          <Field label="Declaration text" language={language} multiline value={data.basics.declaration} onChange={(v) => setBasics('declaration', v)} />
         </fieldset>
       )}
     </form>

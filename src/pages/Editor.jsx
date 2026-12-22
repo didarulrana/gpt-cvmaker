@@ -20,6 +20,7 @@ export default function Editor() {
   const [dirty, setDirty] = useState(false);
   const [tab, setTab] = useState('form');
   const [layout, setLayout] = useState(DEFAULT_LAYOUT);
+  const [language, setLanguage] = useState('en');
   const checks = [
     ['Name', Boolean(cv?.data.basics.name?.trim())],
     ['Contact', Boolean(cv?.data.basics.email?.trim() || cv?.data.basics.phone?.trim())],
@@ -37,6 +38,7 @@ export default function Editor() {
       if (found) {
         setCV({ ...found, data: normalizeData(found.data) });
         setLayout({ ...DEFAULT_LAYOUT, ...(found.layoutSettings || {}) });
+        setLanguage(found.language || 'en');
       } else setStatus('CV not found');
     });
   }, [cvId]);
@@ -76,9 +78,16 @@ export default function Editor() {
     setStatus('Layout changed — save to keep it');
   }
 
+  function changeLanguage(nextLanguage) {
+    setLanguage(nextLanguage);
+    setCV((current) => ({ ...current, language: nextLanguage }));
+    setDirty(true);
+    setStatus('Language changed — save to keep it');
+  }
+
   async function save() {
     try {
-      const saved = await saveCV({ ...cv, templateId, layoutSettings: layout });
+      const saved = await saveCV({ ...cv, templateId, layoutSettings: layout, language });
       setCV(saved);
       setDirty(false);
       setStatus('Saved');
@@ -89,11 +98,12 @@ export default function Editor() {
   }
 
   return (
-    <div className="wrap wrap-wide">
+    <div className={"wrap wrap-wide " + (language === "bn" ? "locale-bn" : "")} lang={language}>
       <div className="actions toolbar">
         <strong className="toolbar-name">{template.name}</strong>
         <span role="status">{status}</span>
-        <button type="button" className="btn" onClick={() => downloadCV({ ...cv, layoutSettings: layout })}>Export JSON</button>
+        <label className="language-control">CV language<select value={language} onChange={(event) => changeLanguage(event.target.value)}><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+        <button type="button" className="btn" onClick={() => downloadCV({ ...cv, layoutSettings: layout, language })}>Export JSON</button>
         <button type="button" className="btn" onClick={save}>Save CV</button>
         <button type="button" className="btn btn-primary" onClick={() => exportPDF(`CV ${cv.data.basics.name}`.trim())}>Save PDF</button>
       </div>
@@ -124,8 +134,8 @@ export default function Editor() {
         {['form', 'preview'].map((name) => <button key={name} type="button" aria-pressed={tab === name} onClick={() => setTab(name)}>{name === 'form' ? 'Form' : 'Preview'}</button>)}
       </div>
       <div className={`editor show-${tab}`}>
-        <CVForm data={cv.data} fields={template.fields} onChange={change} />
-        <Preview template={template} data={cv.data} editing settings={layout} />
+        <CVForm data={cv.data} fields={template.fields} onChange={change} language={language} />
+        <Preview template={template} data={cv.data} editing settings={layout} language={language} />
       </div>
     </div>
   );

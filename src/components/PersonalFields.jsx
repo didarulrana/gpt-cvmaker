@@ -1,8 +1,9 @@
 import DateField from './DateField.jsx';
 import Field from './Field.jsx';
 import { PERSONAL_FIELDS } from '../core/personal.js';
+import { t } from '../core/i18n.js';
 
-export default function PersonalFields({ items, onChange }) {
+export default function PersonalFields({ items, onChange, language = 'en' }) {
   const custom = items.filter((item) => !PERSONAL_FIELDS.includes(item.label));
   const valueOf = (label) => items.find((item) => item.label === label)?.value || '';
 
@@ -19,19 +20,19 @@ export default function PersonalFields({ items, onChange }) {
 
   return (
     <fieldset>
-      <legend>Personal information</legend>
+      <legend>{t('Personal information', language)}</legend>
       {PERSONAL_FIELDS.map((label) => {
         const Input = label === 'Date of Birth' ? DateField : Field;
-        return <Input key={label} label={label} value={values[label]} onChange={(v) => setValue(label, v)} />;
+        return <Input key={label} label={label} language={language} value={values[label]} onChange={(v) => setValue(label, v)} />;
       })}
       {custom.map((item, index) => (
         <div className="entry" key={index}>
-          <Field label="Field name" value={item.label} onChange={(v) => setCustom(index, 'label', v)} />
-          <Field label="Value" value={item.value} onChange={(v) => setCustom(index, 'value', v)} />
-          <button type="button" onClick={() => commit(values, custom.filter((_, i) => i !== index))}>Remove</button>
+          <Field label="Field name" language={language} value={item.label} onChange={(v) => setCustom(index, 'label', v)} />
+          <Field label="Value" language={language} value={item.value} onChange={(v) => setCustom(index, 'value', v)} />
+          <button type="button" onClick={() => commit(values, custom.filter((_, i) => i !== index))}>{t('Remove', language)}</button>
         </div>
       ))}
-      <button type="button" onClick={() => commit(values, [...custom, { label: '', value: '' }])}>+ Add other field</button>
+      <button type="button" onClick={() => commit(values, [...custom, { label: '', value: '' }])}>{t('Add other field', language)}</button>
     </fieldset>
   );
 }

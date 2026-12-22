@@ -7,7 +7,7 @@ import { withPlaceholders } from '../core/placeholder.js';
 const A4_WIDTH = 794;
 const STEPS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
-export default function Preview({ template, data, editing = false, settings = {} }) {
+export default function Preview({ template, data, editing = false, settings = {}, language = 'en' }) {
   const { Component } = template;
   const box = useRef(null);
   const page = useRef(null);
@@ -43,8 +43,8 @@ export default function Preview({ template, data, editing = false, settings = {}
         <button type="button" title="Reset zoom" onClick={() => setStep(STEPS.indexOf(1))}>{Math.round(scale * 100)}%</button>
         <button type="button" aria-label="Zoom in" disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}>+</button>
       </div>}
-      <div className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={pageStyle}><Component data={shown} /></div>
-      {ghost && <div className="print-only"><div className="preview-scale" style={pageStyle}><Component data={printed} /></div></div>}
+      <div className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={pageStyle}><Component data={shown} language={language} /></div>
+      {ghost && <div className="print-only"><div className="preview-scale" style={pageStyle}><Component data={printed} language={language} /></div></div>}
     </div>
   );
 }
