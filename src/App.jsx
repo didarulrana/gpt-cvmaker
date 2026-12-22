@@ -12,6 +12,7 @@ import JobMatcherPage from './pages/JobMatcherPage.jsx';
 import ActionVerbLibraryPage from './pages/ActionVerbLibraryPage.jsx';
 import SummarySuggestionsPage from './pages/SummarySuggestionsPage.jsx';
 import CoverLetterGeneratorPage from './pages/CoverLetterGeneratorPage.jsx';
+import CVPassportPage from './pages/CVPassportPage.jsx';
 
 function EditorRoute() {
   const { templateId, cvId = 'new' } = useParams();
@@ -57,6 +58,7 @@ export default function App() {
               <NavLink to="/cover-letter" onClick={closeTools} tabIndex={toolsOpen ? 0 : -1}>Cover Letter Generator</NavLink>
             </div>
           </div>
+          <NavLink to="/cv-passport" onClick={closeTools}>CV Passport</NavLink>
           <NavLink to="/templates" onClick={closeTools}>CV Templates</NavLink>
           <span className="nav-item">Career Guide</span>
           <span className="nav-item">About</span>
@@ -69,6 +71,7 @@ export default function App() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/templates" element={<Gallery />} />
+            <Route path="/cv-passport" element={<CVPassportPage />} />
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
             <Route path="/contact" element={<Contact />} />
