@@ -6,10 +6,12 @@ import './style.css';
 export const meta = { id: 'T03', name: 'Corporate Navy', tier: 'free',
   // Only what the original design has.
   fields: {
-    basics: ['name', 'title', 'email', 'phone', 'address', 'photo', 'summary', 'declaration'],
-    experience: ['role', 'company', 'location', 'start', 'end', 'bullets'],
-    education: ['degree', 'school', 'end', 'result'],
+    basics: ['name', 'title', 'email', 'phone', 'address', 'links', 'photo', 'summary', 'declaration'],
+    experience: ['role', 'company', 'location', 'start', 'end', 'desc', 'bullets'],
+    education: ['degree', 'school', 'location', 'start', 'end', 'result'],
     skills: true,
+    projects: ['name', 'desc', 'link'],
+    certifications: ['name', 'issuer', 'year'],
     personal: true,
     languages: ['name', 'level'],
     references: ['name', 'role', 'email', 'phone'],
@@ -107,7 +109,7 @@ export default function T03({ data }) {
         <>
           <strong className="t03-navy">{r.name}</strong>
           <div>{r.role}</div>
-          {text(r.contact).split(',').map((line, i) => <div key={i}>{line.trim()}</div>)}
+          {text(r.email) && <div>{r.email}</div>}{text(r.phone) && <div>{r.phone}</div>}
         </>
       )} />
       <Section title="Declaration" className="t03-declaration" items={[basics.declaration || '']} render={(d) => (
