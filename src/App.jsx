@@ -4,6 +4,7 @@ import Home from './pages/Home.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
 import MyCVs from './pages/MyCVs.jsx';
+import Contact from './pages/Contact.jsx';
 
 // Remounts the editor when the template or CV changes.
 function EditorRoute() {
@@ -23,7 +24,7 @@ export default function App() {
           <NavLink to="/templates">CV Templates</NavLink>
           <span className="nav-item">Career Guide</span>
           <span className="nav-item">About</span>
-          <span className="nav-item">Contact</span>
+          <NavLink to="/contact">Contact</NavLink>
           <NavLink to="/my-cvs">My CVs</NavLink>
         </nav>
       </header>
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/templates" element={<Gallery />} />
             <Route path="/editor/:templateId/:cvId?" element={<EditorRoute />} />
             <Route path="/my-cvs" element={<MyCVs />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>
