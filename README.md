@@ -1,1 +1,1 @@
-# gpt-cvmaker
+# cv-maker

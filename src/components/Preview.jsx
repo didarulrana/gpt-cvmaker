@@ -1,0 +1,56 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import useGhostText, { canGhost } from './useGhostText.js';
+import { pickFields } from '../core/fields.js';
+import { toDisplay } from '../core/format.js';
+import { withPlaceholders } from '../core/placeholder.js';
+
+const A4_WIDTH = 794; // px at 96dpi
+const STEPS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]; // relative to "fit width"
+
+// editing: zoom buttons and light sample text for empty fields (screen only).
+export default function Preview({ template, data, editing = false }) {
+  const { Component } = template;
+  const box = useRef(null);
+  const page = useRef(null);
+  const [fit, setFit] = useState(1);
+  const [step, setStep] = useState(STEPS.indexOf(1));
+  const scale = fit * STEPS[step];
+  const ghost = editing && canGhost;
+  const { fields } = template;
+  const shown = useMemo(
+    () => toDisplay(pickFields(ghost ? withPlaceholders(data) : data, fields)),
+    [ghost, data, fields],
+  );
+  const printed = useMemo(() => toDisplay(pickFields(data, fields)), [data, fields]);
+  useGhostText(page, shown);
+
+  // Fits the A4 page to the panel width. Printing ignores this (print.css).
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      if (width > 0) setFit(Math.min(1, width / A4_WIDTH));
+    });
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="preview" ref={box}>
+      {editing && (
+        <div className="zoom-bar">
+          <button type="button" aria-label="Zoom out" disabled={step === 0} onClick={() => setStep(step - 1)}>−</button>
+          <button type="button" title="Reset zoom" onClick={() => setStep(STEPS.indexOf(1))}>{Math.round(scale * 100)}%</button>
+          <button type="button" aria-label="Zoom in" disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}>+</button>
+        </div>
+      )}
+      <div className={`preview-scale${ghost ? ' screen-only' : ''}`} ref={page} style={{ zoom: scale }}>
+        <Component data={shown} />
+      </div>
+      {ghost && (
+        <div className="print-only">
+          <Component data={printed} />
+        </div>
+      )}
+    </div>
+  );
+}
