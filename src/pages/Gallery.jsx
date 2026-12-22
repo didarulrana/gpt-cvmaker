@@ -16,6 +16,8 @@ export default function Gallery() {
   const list = useRef(null);
   const first = templates[0];
   const [viewing, setViewing] = useState(null);
+  const [query, setQuery] = useState('');
+  const visibleTemplates = templates.filter((template) => `${template.name} ${template.id}`.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
     <>
@@ -42,13 +44,17 @@ export default function Gallery() {
           ))}
         </ol>
 
-        <h2 ref={list} className="section-title">Templates</h2>
-        <div className="grid">
-          {templates.map((t) => (
+        <div className="template-heading" ref={list}>
+          <div><span className="eyebrow">FIND YOUR FORMAT</span><h2 className="section-title">Choose your template</h2><p className="muted">Start with a layout. You can edit every detail in the next step.</p></div>
+          <label className="template-search"><span className="visually-hidden">Search templates</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search templates..." /></label>
+        </div>
+        <p className="template-count" aria-live="polite">{visibleTemplates.length} {visibleTemplates.length === 1 ? 'template' : 'templates'} available</p>
+        {visibleTemplates.length ? <div className="grid">
+          {visibleTemplates.map((t) => (
             <article key={t.id} className="tile">
-              <div className="tile-open" onClick={() => setViewing(t)}>
+              <button type="button" className="tile-open" aria-label={`Preview ${t.name}`} onClick={() => setViewing(t)}>
                 <Thumbnail template={t} data={demoData} />
-              </div>
+              </button>
               <span className="tile-name">
                 <strong>{t.name}</strong>
                 <span className="badge">{t.tier === 'free' ? 'Free' : 'Paid'}</span>
@@ -59,7 +65,7 @@ export default function Gallery() {
               </div>
             </article>
           ))}
-        </div>
+        </div> : <div className="empty template-empty"><p>No templates match “{query}”.</p><button type="button" className="btn" onClick={() => setQuery('')}>Clear search</button></div>}
       </div>
       {viewing && <TemplateViewer template={viewing} onClose={() => setViewing(null)} />}
     </>
