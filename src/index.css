@@ -312,3 +312,21 @@ main { padding-top: 64px; }
 @media (max-width: 800px) {
   .topbar nav .nav-item { padding: 7px 9px; font-size: 14px; }
 }
+
+
+/* Softer glass effect for the fixed navigation while page content scrolls beneath. */
+.topbar {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  backdrop-filter: blur(14px) saturate(155%);
+  border-bottom: 1px solid rgba(220, 229, 221, 0.72);
+  box-shadow: 0 5px 22px rgba(23, 41, 35, 0.07);
+  transition: background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.topbar nav a,
+.topbar nav .nav-item {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar, .topbar nav a, .topbar nav .nav-item { transition: none; }
+}
