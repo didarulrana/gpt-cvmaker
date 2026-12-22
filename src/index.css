@@ -378,3 +378,49 @@ main { padding-top: 64px; }
   .contact-form-row { grid-template-columns: 1fr; gap: 0; }
   .contact-detail-card, .contact-form-card { padding: 21px; }
 }
+
+
+/* CV Tools dropdown menu */
+.nav-tools-dropdown { position: relative; flex: 0 0 auto; }
+.nav-tools-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid transparent; border-radius: 999px; color: var(--ink); background: var(--marker); font: inherit; font-weight: 700; cursor: pointer; }
+.nav-tools-trigger:hover, .nav-tools-trigger[aria-expanded="true"] { border-color: #a8c4b1; background: #e7f0e9; }
+.nav-tools-menu { position: absolute; top: calc(100% + 12px); left: 0; z-index: 1100; display: grid; gap: 4px; width: 220px; padding: 8px; background: rgba(255,255,255,.97); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 34px rgba(23,41,35,.16); backdrop-filter: blur(14px); }
+.nav-tools-menu a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.nav-tools-menu a:hover, .nav-tools-menu a.active { color: var(--blue-dark); background: var(--desk); }
+@media(max-width:800px) { .nav-tools-trigger { padding: 7px 10px; font-size: 14px; } .nav-tools-menu { width: 205px; } }
+
+/* Standalone career-tool pages */
+.career-tool-page { max-width: 1100px; padding-top: 42px; padding-bottom: 64px; }
+.career-tool-hero { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+.career-tool-hero h1 { margin: 8px 0 10px; font-size: clamp(36px, 6vw, 54px); line-height: 1.05; }
+.career-tool-hero p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+.career-source-card { display: grid; gap: 16px; margin-bottom: 18px; padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(23,41,35,.04); }
+.career-source-card h2 { margin: 0 0 4px; font: 700 22px var(--display); }
+.career-source-card p { margin-top: 0; }
+.career-select-label { display: grid; gap: 7px; color: var(--ink); font-size: 14px; font-weight: 700; }
+.career-select-label select, .career-select-label input, .career-select-label textarea { width: 100%; min-height: 44px; padding: 10px 12px; color: var(--ink); background: #fbfcfb; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 400; }
+.career-select-label select:focus, .career-select-label input:focus, .career-select-label textarea:focus { outline: 3px solid #245b4622; border-color: var(--blue); }
+.career-source-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.career-file-name, .optional-label { color: var(--muted); font-size: 13px; font-weight: 400; }
+.career-error { margin: 0; color: var(--danger); font-size: 14px; }
+.career-empty { margin-top: 18px; }
+.career-empty h2 { margin-top: 0; font-family: var(--display); }
+.career-tool-page > .ats-checker { padding: 22px; }
+.summary-checker-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
+.summary-input-card, .summary-results-card { margin: 0; }
+.summary-textarea { min-height: 220px; resize: vertical; }
+.summary-input-footer { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
+.summary-score-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.summary-score-head h2 { margin-top: 4px; }
+.summary-score-caption { margin: 0; color: var(--muted); font-size: 13px; }
+.summary-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 6px 0 4px; }
+.summary-stats > div { display: grid; gap: 2px; padding: 12px 8px; text-align: center; background: var(--desk); border-radius: 9px; }
+.summary-stats strong { font: 700 22px var(--display); }
+.summary-stats span { color: var(--muted); font-size: 12px; }
+.summary-subhead { margin: 6px 0 0; font: 700 17px var(--display); }
+.summary-check-list li { grid-template-columns: 18px minmax(0,1fr) auto; gap: 8px; padding: 9px 0; }
+.summary-check-list li > span:nth-child(2) { display: grid; gap: 3px; }
+.summary-check-list li > span:nth-child(2) strong { font-size: 13px; }
+.summary-check-list li small { color: var(--muted); font-size: 12px; line-height: 1.4; }
+@media(max-width:850px) { .summary-checker-layout { grid-template-columns: 1fr; } }
+@media(max-width:640px) { .career-tool-page { padding-top: 28px; } .career-source-card { padding: 17px; } .career-tool-page > .ats-checker { padding: 16px; } }
