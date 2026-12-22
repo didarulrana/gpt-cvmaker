@@ -201,7 +201,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .layout-controls > strong { align-self: center; margin-right: auto; font-family: var(--display); }
 .layout-controls label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; font-weight: 650; }
 .layout-controls select { min-width: 100px; padding: 7px 9px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
-.preview-scale .t01, .preview-scale .t02, .preview-scale .t03, .preview-scale .t04, .preview-scale .t05 {
+.preview-scale .t01, .preview-scale .t02, .preview-scale .t03, .preview-scale .t04, .preview-scale .t05, .preview-scale .t06 {
   font-size: var(--cv-font-size, 10.5pt);
   line-height: var(--cv-line-height, 1.3);
   padding: var(--cv-page-padding, 9mm);
