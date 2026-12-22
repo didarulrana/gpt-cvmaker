@@ -269,3 +269,32 @@ html:has(.viewer[open]) { overflow: hidden; }
 .job-keyword-empty { color: var(--muted); font-size: 12px; }
 .job-matcher-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
 @media (max-width: 420px) { .job-matcher { padding: 12px; } .job-keyword-columns { grid-template-columns: 1fr; } .job-matcher-heading h2 { font-size: 18px; } }
+
+
+/* Keep the main menu visible across every route and viewport. */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  min-height: 64px;
+  flex-wrap: nowrap;
+  gap: 12px;
+  box-shadow: 0 2px 12px #1729230d;
+}
+.topbar nav {
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a { flex: 0 0 auto; }
+main { padding-top: 64px; }
+@media (max-width: 800px) {
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .brand { flex: 0 0 auto; font-size: 19px; }
+  .topbar nav { gap: 2px; }
+  .topbar nav a { padding: 7px 9px; font-size: 14px; }
+}

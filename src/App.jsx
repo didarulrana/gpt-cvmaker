@@ -17,8 +17,12 @@ export default function App() {
     <>
       <header className="topbar">
         <Link to="/" className="brand">CV Maker</Link>
-        <nav>
-          <NavLink to="/" end>Templates</NavLink>
+        <nav aria-label="Main navigation">
+          <NavLink to="/" end>CV Tools</NavLink>
+          <a href="https://www.banglacv.net/en/templates" target="_blank" rel="noopener noreferrer">CV Templates</a>
+          <a href="https://www.banglacv.net/en/guides" target="_blank" rel="noopener noreferrer">Career Guide</a>
+          <a href="https://www.banglacv.net/en/about" target="_blank" rel="noopener noreferrer">About</a>
+          <a href="https://www.banglacv.net/en/contact" target="_blank" rel="noopener noreferrer">Contact</a>
           <NavLink to="/my-cvs">My CVs</NavLink>
         </nav>
       </header>
